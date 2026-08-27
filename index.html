@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Management and Quality Intelligence Dashboard demo" />
+    <title>Quality Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="dark">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a href="#overview" class="brand" aria-label="Quality Intelligence home">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span><strong>QI</strong><em>QUALITY INTELLIGENCE</em></span>
+        </a>
+
+        <nav class="nav-list">
+          <a class="nav-item is-active" data-section="overview" href="#overview"><span class="nav-icon">▦</span><span data-i18n="navDashboard">Dashboard</span></a>
+          <a class="nav-item" data-section="quality" href="#quality"><span class="nav-icon">◈</span><span data-i18n="navQuality">Quality</span></a>
+          <a class="nav-item" data-section="suppliers" href="#suppliers"><span class="nav-icon">◌</span><span data-i18n="navSuppliers">Suppliers</span></a>
+          <a class="nav-item" data-section="engineering" href="#engineering"><span class="nav-icon">⌁</span><span data-i18n="navEngineering">Engineering</span></a>
+          <a class="nav-item" data-section="workload" href="#workload"><span class="nav-icon">◫</span><span data-i18n="navActivities">Activities</span></a>
+          <a class="nav-item" data-section="roles" href="#roles"><span class="nav-icon">◉</span><span data-i18n="navRoles">Roles</span></a>
+          <a class="nav-item" data-section="tasks" href="#tasks"><span class="nav-icon">✓</span><span data-i18n="navTasks">Tasks</span><span class="nav-badge" id="taskBadge">4</span></a>
+          <a class="nav-item" data-section="records" href="#records"><span class="nav-icon">＋</span><span data-i18n="navRecords">Data &amp; records</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="nav-item settings-nav" id="settingsButton" type="button"><span class="nav-icon">⚙</span><span data-i18n="navSettings">Settings</span></button>
+          <div class="profile">
+            <span class="avatar" id="profileAvatar">DM</span>
+            <span><strong id="profileName">Dobromir</strong><small id="profileRole" data-i18n="qualityManager">Quality manager</small></span>
+            <button class="more-button" id="profileMore" aria-label="More options">•••</button>
+            <div class="profile-menu" id="profileMenu" aria-hidden="true"><button type="button" id="editProfileButton"><span>✎</span><span data-i18n="editProfile">Edit profile</span></button><button type="button" id="openSettingsFromProfile"><span>⚙</span><span data-i18n="openSettings">Open settings</span></button><button type="button" id="clearLocalData"><span>↺</span><span data-i18n="resetDemoData">Reset saved demo data</span></button></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+          <div class="page-title">
+            <p data-i18n="workspace">OPERATIONS WORKSPACE</p>
+            <h1 data-i18n="dashboardTitle">Management dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="date-chip"><span class="pulse-dot"></span><span data-i18n="updated">Updated</span> <strong id="lastUpdated">Today, 09:42</strong></span>
+            <button class="quick-add-top" id="quickAddButton" type="button"><span>＋</span><span data-i18n="addData">Add data</span></button>
+            <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<span class="notification-dot"></span></button>
+            <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode">☼</button>
+          </div>
+        </header>
+
+        <section class="intro-row" id="overview">
+          <div>
+            <p class="eyebrow" data-i18n="overview">OVERVIEW</p>
+            <h2 data-i18n="welcomeTitle">Good morning, Dobromir.</h2>
+            <p class="intro-copy" data-i18n="welcomeCopy">Here is the quality pulse for August. Three items need your attention today.</p>
+          </div>
+          <button class="demo-button" id="demoButton"><span class="demo-play">▶</span><span>DEMO</span><small data-i18n="demoLabel">See the story</small></button>
+        </section>
+
+        <section class="filter-bar" aria-label="Dashboard filters">
+          <div class="filter-label"><span>⌘</span><span data-i18n="filters">Filters</span></div>
+          <label><span data-i18n="month">Month</span><select id="monthFilter"><option value="all">All months</option><option value="jan">January</option><option value="feb">February</option><option value="mar">March</option><option value="apr">April</option><option value="may">May</option><option value="jun">June</option><option value="jul">July</option><option value="aug" selected>August</option></select></label>
+          <label><span data-i18n="supplier">Supplier</span><select id="supplierFilter"><option value="all">All suppliers</option><option value="atlas">Atlas Components</option><option value="nexon">Nexon Systems</option><option value="prism">Prism Metals</option></select></label>
+          <label><span data-i18n="status">Status</span><select id="statusFilter"><option value="all">All status</option><option value="good">Good</option><option value="warning">Warning</option><option value="critical">Critical</option></select></label>
+          <button class="reset-button" id="resetFilters" data-i18n="resetFilters">Reset filters</button>
+        </section>
+
+        <section class="score-section card-grid" aria-label="Quality score overview">
+          <article class="overall-card glass-card">
+            <div class="card-heading">
+              <div><p class="eyebrow" data-i18n="overallScore">OVERALL SCORE</p><h3 data-i18n="operationalHealth">Operational health</h3></div>
+              <button class="subtle-button" title="Score methodology">ⓘ</button>
+            </div>
+            <div class="score-content">
+              <div class="score-ring" id="scoreRing" aria-label="Overall score 94.2 out of 100"><div><strong id="scoreValue">0.0</strong><span>/ 100</span></div></div>
+              <div class="score-copy">
+                <span class="status-pill good"><i></i><span id="scoreStatus" data-i18n="onTrack">On track</span></span>
+                <p data-i18n="scoreDescription">Stable quality performance with improving supplier trends.</p>
+                <div class="mini-metric"><span data-i18n="vsLastMonth">vs. last month</span><strong id="scoreDelta">+2.6</strong><span class="trend-up" id="scoreDirection">↗</span></div>
+              </div>
+            </div>
+            <div class="score-foot"><span data-i18n="scoreRule">Weighted KPI score • configurable thresholds</span><span>•••</span></div>
+          </article>
+
+          <article class="focus-card glass-card">
+            <div class="card-heading"><div><p class="eyebrow" data-i18n="priorityFocus">PRIORITY FOCUS</p><h3 data-i18n="attentionNeeded">Attention needed</h3></div><span class="focus-count" id="focusCount">03</span></div>
+            <div class="focus-list" id="focusList"></div>
+            <button class="text-action" id="viewTasks"><span data-i18n="viewAllTasks">View all tasks</span> <span>→</span></button>
+          </article>
+        </section>
+
+        <section class="section-heading"><div><p class="eyebrow" data-i18n="performance">PERFORMANCE</p><h2 data-i18n="keyIndicators">Key indicators</h2></div><button class="subtle-button" id="kpiInfo" title="KPI details">ⓘ</button></section>
+        <section class="kpi-grid" id="kpiGrid" aria-label="Key performance indicators"></section>
+
+        <section class="dashboard-grid quality-grid" id="quality">
+          <article class="glass-card trend-card">
+            <div class="card-heading"><div><p class="eyebrow" data-i18n="monthlyTrend">MONTHLY TREND</p><h3 data-i18n="qualityMomentum">Quality momentum</h3></div><div class="legend"><span><i class="legend-line primary"></i><span data-i18n="overallScoreSmall">Overall score</span></span><span><i class="legend-line target"></i><span data-i18n="target">Target</span></span></div></div>
+            <div class="chart-wrap"><svg id="trendChart" viewBox="0 0 690 270" role="img" aria-label="Quality score monthly trend"></svg><div class="chart-tooltip" id="chartTooltip"></div></div>
+            <div class="chart-footer"><span data-i18n="trendNote">Score is 3.8 points above the January baseline.</span><button class="text-action" id="openHistory"><span data-i18n="viewHistory">View history</span> →</button></div>
+          </article>
+
+          <article class="glass-card nc-card">
+            <div class="card-heading"><div><p class="eyebrow">NON-CONFORMITIES</p><h3 data-i18n="ncThisMonth">NCs this month</h3></div><span class="status-pill warning" id="ncPill"><i></i><span>Watch</span></span></div>
+            <div class="nc-summary"><strong id="ncCount">12</strong><div><span class="trend-down">↓ 18%</span><p data-i18n="comparedPrevious">compared with July</p></div></div>
+            <div class="category-bars" id="categoryBars"></div>
+            <button class="text-action" id="viewNc"><span data-i18n="openNcRegister">Open NC register</span> →</button>
+          </article>
+        </section>
+
+        <section class="dashboard-grid supplier-grid" id="suppliers">
+          <article class="glass-card supplier-card">
+            <div class="card-heading"><div><p class="eyebrow" data-i18n="supplierPerformance">SUPPLIER PERFORMANCE</p><h3 data-i18n="supplierQuality">Supplier quality</h3></div><button class="add-button" id="addSupplierButton" type="button">＋ <span data-i18n="addSupplier">Add supplier</span></button></div>
+            <div class="supplier-table" id="supplierTable"></div>
+            <button class="text-action" id="viewSuppliers"><span data-i18n="viewSupplierReport">View supplier report</span> →</button>
+          </article>
+
+          <article class="glass-card inspection-card" id="engineering">
+            <div class="card-heading"><div><p class="eyebrow" data-i18n="incomingInspection">INCOMING INSPECTION</p><h3 data-i18n="inspectionOverview">Inspection overview</h3></div><span class="inspection-icon">⌕</span></div>
+            <div class="inspection-number"><strong id="inspectionValue">168</strong><span data-i18n="inspections">inspections</span><em><span class="trend-up">↗ 12%</span> <span data-i18n="vsJuly">vs. July</span></em></div>
+            <div class="progress-line"><span id="inspectionProgress"></span></div>
+            <div class="inspection-meta"><div><span data-i18n="passRate">Pass rate</span><strong id="passRate">96.4%</strong></div><div><span data-i18n="hoursLogged">Hours logged</span><strong id="inspectionHours">48h</strong></div><div><span data-i18n="relatedNcs">Related NCs</span><strong id="relatedNcs">5</strong></div></div>
+            <button class="text-action" id="viewInspections"><span data-i18n="openInspectionLog">Open inspection log</span> →</button>
+          </article>
+        </section>
+
+        <section class="dashboard-grid lower-grid" id="workload">
+          <article class="glass-card workload-card">
+            <div class="card-heading"><div><p class="eyebrow" data-i18n="activityWorkload">ACTIVITY WORKLOAD</p><h3 data-i18n="whereTimeGoes">Where time goes</h3></div><span class="hours-total" id="hoursTotal">176h <small data-i18n="thisMonth">this month</small></span></div>
+            <div class="workload-list" id="workloadList"></div>
+            <div class="workload-foot"><span data-i18n="timeByActivity">Approximate time by activity</span><button class="text-action"><span data-i18n="details">Details</span> →</button></div>
+          </article>
+
+          <article class="glass-card roles-card" id="roles">
+            <div class="card-heading"><div><p class="eyebrow" data-i18n="rolesSubprocesses">ROLES &amp; SUBPROCESSES</p><h3 data-i18n="ownershipMap">Ownership map</h3></div><button class="subtle-button" title="Edit roles">＋</button></div>
+            <div class="role-list" id="roleList"></div>
+            <button class="text-action" id="manageRoles"><span data-i18n="manageResponsibilities">Manage responsibilities</span> →</button>
+          </article>
+        </section>
+
+        <section class="dashboard-grid management-grid" id="tasks">
+          <article class="glass-card tasks-card">
+            <div class="card-heading"><div><p class="eyebrow" data-i18n="followUps">FOLLOW-UPS</p><h3 data-i18n="nextActions">Next actions</h3></div><button class="add-button" id="addTaskButton" type="button">＋ <span data-i18n="addTask">Add task</span></button></div>
+            <div class="task-list" id="taskList"></div>
+          </article>
+
+          <article class="insight-card">
+            <div class="insight-orbit orbit-one"></div><div class="insight-orbit orbit-two"></div>
+            <div class="insight-head"><span class="sparkle">✦</span><span data-i18n="managementInsight">MANAGEMENT INSIGHT</span></div>
+            <h3 data-i18n="insightTitle">Quality is moving in the right direction.</h3>
+            <p id="insightCopy" data-i18n="insightCopy">Supplier performance improved while NC volume decreased. Incoming inspection workload is the only metric trending upward.</p>
+            <button class="insight-button" id="openInsight"><span data-i18n="exploreInsight">Explore insight</span><span>→</span></button>
+          </article>
+        </section>
+
+        <section class="data-hub glass-card" id="records">
+          <div><p class="eyebrow" data-i18n="dataHub">DATA &amp; RECORDS</p><h2 data-i18n="quickCapture">Quick capture</h2><p data-i18n="quickCaptureCopy">Add demo records now. They are stored only in this browser until the SQL stage.</p></div>
+          <div class="quick-actions"><button class="quick-action" data-record-type="nc"><span>◈</span><b data-i18n="newNc">New NC</b><small data-i18n="logQualityIssue">Log quality issue</small></button><button class="quick-action" data-record-type="inspection"><span>⌕</span><b data-i18n="newInspection">New inspection</b><small data-i18n="logIncomingCheck">Log incoming check</small></button><button class="quick-action" data-record-type="ec"><span>⌁</span><b data-i18n="newEc">New EC</b><small data-i18n="logEngineeringChange">Log engineering change</small></button><button class="quick-action" data-record-type="task"><span>✓</span><b data-i18n="newTask">New task</b><small data-i18n="createFollowUp">Create follow-up</small></button></div>
+          <div class="recent-records" id="recentRecords"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="demoModal" aria-hidden="true">
+      <section class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+        <div class="demo-top"><div class="demo-eyebrow"><span class="demo-live-dot"></span><span>QI / DEMO MODE</span></div><button class="close-demo" id="closeDemo" aria-label="Close demo">×</button></div>
+        <div class="demo-main"><p class="eyebrow" id="demoStepLabel">01 / 06 • KPI PERFORMANCE</p><h2 id="demoTitle">From scattered data to a clear quality pulse.</h2><p id="demoDescription">Watch the system turn operational signals into management intelligence.</p><div class="demo-visual" id="demoVisual"><div class="demo-big-value" id="demoBigValue">87</div><span id="demoUnit">SUPPLIER QUALITY</span></div></div>
+        <div class="demo-progress"><span id="demoProgress"></span></div>
+        <div class="demo-bottom"><button id="skipDemo" class="skip-button" data-i18n="skipDemo">Skip demo</button><span id="demoTimer">66 sec</span></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop app-modal-backdrop" id="settingsModal" aria-hidden="true">
+      <section class="app-modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal-heading"><div><p class="eyebrow" data-i18n="settings">SETTINGS</p><h2 id="settingsTitle" data-i18n="displayPreferences">Display preferences</h2></div><button class="close-modal" data-close-modal="settingsModal" aria-label="Close settings">×</button></div><div class="settings-form"><label><span data-i18n="language">Language</span><select id="languageSelect"><option value="en">English</option><option value="bg">Български</option></select></label><label><span data-i18n="theme">Theme</span><select id="themeSelect"><option value="dark">Dark Career OS</option><option value="light">Light Glass</option><option value="ocean">Ocean Glass</option></select></label><label class="range-setting"><span><b data-i18n="interfaceScale">Interface scale</b><output id="interfaceScaleOutput">100%</output></span><input id="interfaceScale" type="range" min="85" max="125" value="100" step="5" /><small data-i18n="interfaceScaleHelp">Makes menus, cards and controls easier to see on a laptop.</small></label><label class="range-setting"><span><b data-i18n="fontSize">Text size</b><output id="fontSizeOutput">100%</output></span><input id="fontSize" type="range" min="90" max="125" value="100" step="5" /><small data-i18n="fontSizeHelp">Adjusts dashboard text without changing your saved data.</small></label></div></section>
+    </div>
+
+    <div class="modal-backdrop app-modal-backdrop" id="profileModal" aria-hidden="true">
+      <section class="app-modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle"><div class="modal-heading"><div><p class="eyebrow">QI / PROFILE</p><h2 id="profileTitle" data-i18n="yourWorkspace">Your workspace</h2></div><button class="close-modal" data-close-modal="profileModal" aria-label="Close profile">×</button></div><p class="modal-copy" data-i18n="profileIntro">Start with your first and last name. You can change your role later from the profile menu.</p><form id="profileForm" class="modal-form"><label><span data-i18n="firstName">First name</span><input id="firstName" required maxlength="28" autocomplete="given-name" /></label><label><span data-i18n="lastName">Last name</span><input id="lastName" required maxlength="28" autocomplete="family-name" /></label><label class="full-row"><span data-i18n="position">Position</span><input id="positionInput" maxlength="48" value="Quality manager" /></label><button class="modal-primary full-row" type="submit" data-i18n="saveProfile">Save profile</button></form></section>
+    </div>
+
+    <div class="modal-backdrop app-modal-backdrop" id="recordModal" aria-hidden="true">
+      <section class="app-modal record-modal" role="dialog" aria-modal="true" aria-labelledby="recordTitle"><div class="modal-heading"><div><p class="eyebrow" data-i18n="dataHub">DATA &amp; RECORDS</p><h2 id="recordTitle" data-i18n="addRecord">Add a record</h2></div><button class="close-modal" data-close-modal="recordModal" aria-label="Close record form">×</button></div><p class="modal-copy" id="recordHelp" data-i18n="recordIntro">Create a demo entry. It will update the dashboard immediately and be saved in this browser.</p><form id="recordForm" class="modal-form"><label><span data-i18n="recordType">Record type</span><select id="recordType"><option value="supplier">Supplier</option><option value="task">Task</option><option value="nc">Non-Conformity (NC)</option><option value="inspection">Incoming Inspection</option><option value="ec">Engineering Change (EC)</option></select></label><label><span id="recordNameLabel" data-i18n="recordName">Name / title</span><input id="recordName" required maxlength="64" /></label><label><span data-i18n="status">Status</span><select id="recordStatus"><option value="good">Good</option><option value="warning">Warning</option><option value="critical">Critical</option></select></label><label><span id="recordValueLabel" data-i18n="scoreOrHours">Score / hours</span><input id="recordValue" type="number" min="0" max="100" value="95" /></label><label class="full-row"><span data-i18n="note">Note</span><input id="recordNote" maxlength="80" placeholder="Optional" /></label><button class="modal-primary full-row" type="submit" data-i18n="saveRecord">Save record</button></form></section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
